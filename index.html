@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="estilo.04c1c3830a.css">
+<link rel="stylesheet" href="estilo.beb5bf2139.css">
 <script>try{const t=localStorage.getItem("trelicas-tema");if(t==="light"||t==="dark")document.documentElement.dataset.tema=t}catch(e){}</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
   
 </header>
 <div id="barra">
-  <div class="icones" role="toolbar" aria-label="Arquivo e edição"><button id="b-nova"></button><button id="b-abrir"></button><button id="b-salvar"></button><button id="b-imprime"></button><i></i><button id="b-desfaz"></button><button id="b-refaz"></button><i></i><button id="b-mais"></button><button id="b-menos"></button><button id="b-enquadra"></button></div>
+  <div class="icones" role="toolbar" aria-label="Arquivo e edição"><button id="b-nova"></button><button id="b-abrir"></button><button id="b-salvar"></button><button id="b-limpa" aria-haspopup="menu" aria-expanded="false"></button><button id="b-imprime"></button><i></i><button id="b-desfaz"></button><button id="b-refaz"></button><i></i><button id="b-mais"></button><button id="b-menos"></button><button id="b-enquadra"></button></div>
   <div id="vistas" role="group" aria-label="O que mostrar"></div>
   <label id="l-fator">Fator de deformação <input id="fator" inputmode="decimal" autocomplete="off" placeholder="auto"></label>
   <label id="l-grandeza" hidden>Mostrar <select id="grandeza"><option value="forca">Força normal</option><option value="tensao">Tensão (MPa)</option></select></label>
@@ -51,6 +51,7 @@
       <div id="madeira" hidden></div>
       <p id="dica"></p>
       <div id="aviso" role="status" hidden></div>
+      <div id="convite" role="group" aria-labelledby="cv-t" hidden></div>
       <div id="recalc" role="alertdialog" aria-labelledby="rc-t" hidden></div>
     </div>
     <div id="carimbo"></div>
@@ -73,6 +74,6 @@
 <div id="menu" role="menu" hidden></div>
 <i id="amostra" hidden></i>
 <dialog id="dlg"></dialog>
-<script src="app.61d755b8c6.js"></script>
+<script src="app.54ca0a6019.js"></script>
 </body>
 </html>
