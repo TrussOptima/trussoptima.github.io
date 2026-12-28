@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>TRUSSOPTIMA: treliças de madeira</title>
+<meta name="description" content="Desenhe, calcule e otimize treliças e pontes de palitos de madeira no navegador. Lê e grava arquivos do Ftool e gera gabarito e relatório em PDF.">
+<meta property="og:title" content="TRUSSOPTIMA: treliças de madeira">
+<meta property="og:description" content="Desenhe, calcule e otimize treliças e pontes de palitos de madeira no navegador. Lê e grava arquivos do Ftool e gera gabarito e relatório em PDF.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="estilo.032545a0a0.css">
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 34 24" aria-hidden="true"><path class="l1" d="M3 21H31M3 21L10 8L17 3L24 8L31 21"/><path class="l2" d="M10 8L12 21L17 3L22 21L24 8"/></svg>
+  <b class="marca">TRUSSOPTIMA <span>v1.2</span></b>
+  <input id="nome" aria-label="Nome da treliça" spellcheck="false" autocomplete="off">
+  <nav id="menus" role="menubar" aria-label="Menu principal"></nav>
+  <button id="b-exporta" class="tecla" aria-haspopup="menu" aria-expanded="false"></button>
+  <button id="b-modo" class="ficha" title="Trocar entre competição e norma"></button>
+  
+</header>
+<div id="barra">
+  <div class="icones" role="toolbar" aria-label="Arquivo e edição"><button id="b-nova"></button><button id="b-abrir"></button><button id="b-salvar"></button><button id="b-imprime"></button><i></i><button id="b-desfaz"></button><button id="b-refaz"></button><i></i><button id="b-mais"></button><button id="b-menos"></button><button id="b-enquadra"></button></div>
+  <div id="vistas" role="group" aria-label="O que mostrar"></div>
+  <label id="l-fator">Fator de deformação <input id="fator" inputmode="decimal" autocomplete="off" placeholder="auto"></label>
+  <label id="l-grandeza" hidden>Mostrar <select id="grandeza"><option value="forca">Força normal</option><option value="tensao">Tensão (MPa)</option></select></label>
+  <button id="b-peso" class="tecla" title="Incluir ou tirar o peso próprio do cálculo"></button>
+  <button id="b-caso" class="tecla" title="Mudar a carga, os limites e os palitos"></button>
+</div>
+<main>
+  <div id="esquerda">
+    <div id="lado" role="tablist" aria-label="Etapa" aria-orientation="vertical"></div>
+    <div id="ferramentas" role="toolbar" aria-label="Ferramentas de desenho"></div>
+    <div id="atalhos" role="toolbar" aria-label="Páginas e atalhos"></div>
+  </div>
+  <section id="folha" aria-label="Desenho">
+    <div id="area">
+      <canvas id="c3d" tabindex="0" aria-label="Modelo 3D da ponte" hidden></canvas>
+      <div id="partes3d" role="group" aria-label="Peças visíveis" hidden></div>
+      <button id="b-def3" class="tecla" aria-pressed="false" title="Mostrar a ponte deformada pela carga" hidden>Deformada</button>
+      <div id="max3d" hidden><i></i><span></span></div>
+      <div id="vistas3d" role="group" aria-label="Ponto de vista" hidden><button data-v3="iso">Perspectiva</button><button data-v3="frente">Frente</button><button data-v3="cima">De cima</button><button data-v3="lado">Lado</button></div>
+      <svg id="svg" tabindex="0" aria-label="Desenho da treliça"></svg>
+      <svg id="sec" tabindex="0" aria-label="Desenho da seção" hidden></svg>
+      <div id="secn" role="group" aria-label="Peças coladas" hidden></div>
+      <div id="nos3d" hidden></div>
+      <div id="madeira" hidden></div>
+      <p id="dica"></p>
+      <div id="aviso" role="status" hidden></div>
+      <div id="recalc" role="alertdialog" aria-labelledby="rc-t" hidden></div>
+    </div>
+    <div id="carimbo"></div>
+  </section>
+  <aside>
+    <div id="subabas" role="tablist"></div>
+    <div id="painel"></div>
+  </aside>
+</main>
+<footer>
+  <span id="coord">X: –  Y: –</span>
+  <label id="l-grade" title="Distância entre os pontos da grade">Grade <input type="range" id="r-passo" min="1" max="50" step="1" aria-label="Grade em milímetros"><input id="passo" inputmode="decimal" autocomplete="off" aria-label="Grade em milímetros"> mm</label>
+  <label class="so-m"><input type="checkbox" id="c-ima"> Ímã</label>
+  <label class="so-m"><input type="checkbox" id="c-sim"> Simetria</label>
+  <label class="so-m"><input type="checkbox" id="c-cotas"> Cotas</label>
+  <label><input type="checkbox" id="c-num"> Numeração</label>
+  <span id="malha"></span><span id="estado"></span>
+</footer>
+<input type="file" id="arquivo" accept=".ftl,.json" hidden>
+<div id="menu" role="menu" hidden></div>
+<i id="amostra" hidden></i>
+<dialog id="dlg"></dialog>
+<script src="app.0b5001ccfb.js"></script>
+</body>
+</html>
